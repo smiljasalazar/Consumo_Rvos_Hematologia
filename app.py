@@ -332,15 +332,16 @@ with col1:
 with col2:
     review_file = st.file_uploader("Resultados de muestras (Review_....csv)", type="csv")
 
-st.markdown("**Archivos de control LJQC (opcional, hasta 6: bajo/medio/alto)**")
-ljqc_cols = st.columns(3)
-ljqc_slots = []
-for i in range(6):
-    with ljqc_cols[i % 3]:
-        f = st.file_uploader(f"Control {i + 1}", type="csv", key=f"ljqc_{i}", label_visibility="collapsed")
-        if f is not None:
-            ljqc_slots.append(f)
-ljqc_files = ljqc_slots
+incluir_controles = st.checkbox("Incluir archivos de control LJQC (opcional)", value=False)
+ljqc_files = []
+if incluir_controles:
+    st.markdown("**Archivos de control LJQC (hasta 6: bajo/medio/alto)**")
+    ljqc_cols = st.columns(3)
+    for i in range(6):
+        with ljqc_cols[i % 3]:
+            f = st.file_uploader(f"Control {i + 1}", type="csv", key=f"ljqc_{i}", label_visibility="collapsed")
+            if f is not None:
+                ljqc_files.append(f)
 
 dedup_minutes = st.sidebar.slider("Umbral de deduplicación de cambios (minutos)", 5, 180, 60, 5)
 
